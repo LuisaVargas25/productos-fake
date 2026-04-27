@@ -1,80 +1,118 @@
-/* Reset básico para que la app ocupe toda la pantalla */
 body, html, #root {
   margin: 0;
   padding: 0;
   height: 100%;
+  width: 100%;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f8f9fa;
+  background: #0b1220;
+  color: white;
+  overflow-x: hidden;
 }
 
-/* Espacio para que el contenido no quede oculto tras el menú inferior */
-.main-content {
-  padding-bottom: 80px; 
-  min-height: 100vh;
+* {
   box-sizing: border-box;
+  border: none;
+  outline: none;
+  box-shadow: none;
 }
 
-/* Contenedor del Menú (Punto 4) */
-.c-menu {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 70px;
-  background-color: #ffffff;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  border-top: 1px solid #e0e0e0;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-  z-index: 1000;
-}
-
-/* Estilo de cada botón del menú */
-.c-menu a {
-  text-decoration: none;
+/* CONTENEDOR PRINCIPAL */
+.main-content {
+  min-height: 100vh;
+  width: 100%;
+  padding-bottom: 90px;
+  background: #0b1220;
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #666;
-  transition: all 0.3s ease;
-  flex: 1;
 }
 
-/* Iconos del menú (Punto 1) */
-.c-menu img {
-  width: 24px;
-  height: 24px;
-  margin-bottom: 4px;
-  opacity: 0.7;
-}
-
-.c-menu p {
-  font-size: 11px;
-  margin: 0;
-  font-weight: 600;
-}
-
-/* Efecto cuando el link está activo o pasas el mouse */
-.c-menu a:hover {
-  color: #007bff;
-}
-
-.c-menu a:hover img {
-  opacity: 1;
-  transform: translateY(-2px);
-}
-
-/* Clases de utilidad para las pantallas */
+/* CONTENEDORES GENERALES */
 .container {
+  width: 100%;
+  max-width: 100%;
   padding: 20px;
 }
 
+/* LOADING */
 .cargando {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 80vh;
   font-weight: bold;
-  color: #007bff;
+  color: #38bdf8;
+}
+
+/* MENÚ INFERIOR */
+.c-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: #111827;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+}
+
+.c-menu a {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #9ca3af;
+  flex: 1;
+}
+
+.c-menu img {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+/* LISTAS */
+.lista,
+.fav-lista {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 15px;
+  padding: 10px;
+}
+
+/* CARDS */
+.card,
+.fav-card {
+  background: #111827;
+  border-radius: 12px;
+  padding: 10px;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.card img,
+.fav-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card:hover,
+.fav-card:hover {
+  transform: scale(1.03);
+}
+
+/* BOTONES */
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
 }

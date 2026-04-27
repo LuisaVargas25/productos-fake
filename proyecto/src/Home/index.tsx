@@ -1,28 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './style.css';
 
-interface Producto {
-  id: number;
-  title: string;
-  price: number;
-  description: string;
-  category: string;
-  image: string;
-}
-
 const Home = () => {
-  const [productos, setProductos] = useState<Producto[]>([]);
-  const [filtrados, setFiltrados] = useState<Producto[]>([]);
+  const [movies, setMovies] = useState<any[]>([]);
+  const [filtrados, setFiltrados] = useState<any[]>([]);
   const [busqueda, setBusqueda] = useState('');
 
   const consultarApi = async () => {
     try {
-      const res = await fetch('https://fakeapi.net/api/v1/products');
-      const data = await res.json();
-      setProductos(data);
-      setFiltrados(data);
+      const res = await fetch('https://devsapihub.com/api-movies');
+      const json = await res.json();
+
+      const lista = Array.isArray(json)
+        ? json
+        : json.data || json.results || [];
+
+      setMovies(lista);
+      setFiltrados(lista);
     } catch (error) {
-      console.error(error);
+      console.log('error');
     }
   };
 
@@ -30,54 +27,85 @@ const Home = () => {
     consultarApi();
   }, []);
 
-  const ejecutarBusqueda = (texto: string) => {
+  const buscar = (texto: string) => {
     setBusqueda(texto);
-    const resultado = productos.filter((item) =>
-      item.title.toLowerCase().includes(texto.toLowerCase())
+
+    const resultado = movies.filter((m: any) =>
+      m.title.toLowerCase().includes(texto.toLowerCase())
     );
+
     setFiltrados(resultado);
   };
 
-  const aplicarFiltro = (categoria: string) => {
-    if (categoria === 'todos') {
-      setFiltrados(productos);
-    } else {
-      const resultado = productos.filter((item) => item.category === categoria);
-      setFiltrados(resultado);
+  const filtrar = (tipo: string) => {
+    if (tipo === 'todos') {
+      setFiltrados(movies);
+      return;
+    }
+
+    const resultado = movies.filter((m: any) =>
+      m.genre.toLowerCase().includes(tipo)
+    );
+
+    setFiltrados(resultado);
+  };
+
+  const getImage = (m: any) => {
+    return m.image_url || 'https://via.placeholder.com/150';
+  };
+
+  const agregarFavorito = (movie: any) => {
+    let favs = JSON.parse(localStorage.getItem('favs') || '[]');
+
+    const existe = favs.find((f: any) => f.id === movie.id);
+
+    if (!existe) {
+      favs.push(movie);
+      localStorage.setItem('favs', JSON.stringify(favs));
     }
   };
 
   return (
     <div className="home-container">
-      <div className="header-home">
-        <input
-          type="text"
-          className="busqueda-input"
-          placeholder="Buscar productos..."
-          value={busqueda}
-          onChange={(e) => ejecutarBusqueda(e.target.value)}
-        />
-        
-        <div className="filtros-container">
-          <button onClick={() => aplicarFiltro('todos')}>Todos</button>
-          <button onClick={() => aplicarFiltro('Electronics')}>Electrónica</button>
-          <button onClick={() => aplicarFiltro('Furniture')}>Muebles</button>
-          <button onClick={() => aplicarFiltro('Shoes')}>Zapatos</button>
-        </div>
+
+      <input
+        type="text"
+        placeholder="Buscar"
+        value={busqueda}
+        onChange={(e) => buscar(e.target.value)}
+      />
+
+      <div className="filtros">
+        <button onClick={() => filtrar('todos')}>Todos</button>
+        <button onClick={() => filtrar('drama')}>Drama</button>
+        <button onClick={() => filtrar('action')}>Action</button>
+        <button onClick={() => filtrar('comedy')}>Comedy</button>
       </div>
 
-      <div className="lista-productos">
-        {filtrados.map((item) => (
-          <div key={item.id} className="producto-card">
-            <img src={item.image} alt={item.title} className="producto-img" />
-            <div className="producto-info">
-              <h3>{item.title}</h3>
-              <p className="categoria-tag">{item.category}</p>
-              <p className="precio-texto">${item.price}</p>
+      <div className="lista">
+        {filtrados.map((m: any) => (
+          <div key={m.id} className="card">
+
+            <img src={getImage(m)} alt={m.title} />
+
+            <h3>{m.title}</h3>
+            <p>{m.genre}</p>
+            <p>{m.year}</p>
+
+            <div className="botones">
+              <Link to={`/detalle/${m.id}`}>
+                <button>Ver</button>
+              </Link>
+
+              <button onClick={() => agregarFavorito(m)}>
+                Favorito
+              </button>
             </div>
+
           </div>
         ))}
       </div>
+
     </div>
   );
 };

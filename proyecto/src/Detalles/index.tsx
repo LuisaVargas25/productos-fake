@@ -1,46 +1,62 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import './style.css';
-
-interface Producto {
-  id: number;
-  title: string;
-  price: number;
-  description: string;
-  category: string;
-  image: string;
-}
 
 const Detalle = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const [item, setItem] = useState<Producto | null>(null);
+  const [pelicula, setPelicula] = useState<any>(null);
+
+  const obtenerDetalle = async () => {
+    try {
+      const res = await fetch('https://devsapihub.com/api-movies');
+      const data = await res.json();
+
+      const lista = Array.isArray(data)
+        ? data
+        : data.data || data.results || [];
+
+      const encontrada = lista.find((p: any) => p.id == id);
+
+      setPelicula(encontrada);
+    } catch (error) {
+      console.log('Error cargando el detalle de la película');
+    }
+  };
 
   useEffect(() => {
-    fetch(`https://fakeapi.net/api/v1/products/${id}`)
-      .then(res => res.json())
-      .then(data => setItem(data))
-      .catch(err => console.error(err));
+    obtenerDetalle();
   }, [id]);
 
-  if (!item) return <div className="cargando">Cargando detalle...</div>;
+  if (!pelicula) {
+    return <p className="cargando">Cargando información de la película...</p>;
+  }
 
   return (
-    <div className="detalle-container">
-      <button className="btn-volver" onClick={() => navigate(-1)}>← Volver</button>
-      
-      <div className="detalle-card">
-        <img src={item.image} alt={item.title} className="detalle-img" />
-        
-        <div className="detalle-info">
-          <span className="detalle-cat">{item.category}</span>
-          <h2 className="detalle-titulo">{item.title}</h2>
-          <p className="detalle-precio">${item.price}</p>
-          <p className="detalle-desc">{item.description}</p>
-          
-          <button className="btn-accion">Añadir al carrito</button>
+    <div className="detalle-contenedor">
+
+      <div className="detalle-tarjeta">
+
+        <img
+          src={pelicula.image_url || 'https://via.placeholder.com/300'}
+          alt={pelicula.title}
+          className="imagen-detalle"
+        />
+
+        <div className="info-detalle">
+          <h2>{pelicula.title}</h2>
+
+          <p><span>Título:</span> {pelicula.title}</p>
+          <p><span>Género:</span> {pelicula.genre}</p>
+          <p><span>Año de estreno:</span> {pelicula.year}</p>
+
+          <p>
+            <span>Descripción:</span>{' '}
+            {pelicula.description || 'No disponible'}
+          </p>
         </div>
+
       </div>
+
     </div>
   );
 };

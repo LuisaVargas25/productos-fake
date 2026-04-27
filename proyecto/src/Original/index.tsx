@@ -1,63 +1,62 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './style.css';
 
-interface Producto {
-  id: number;
-  title: string;
-  price: number;
-}
-
 const Original = () => {
-  const [productos, setProductos] = useState<Producto[]>([]);
-  const [seleccionado, setSeleccionado] = useState<Producto | null>(null);
-  const [cuotas, setCuotas] = useState(1);
+  const [movies, setMovies] = useState<any[]>([]);
+  const [movieRandom, setMovieRandom] = useState<any>(null);
+
+  const consultarApi = async () => {
+    try {
+      const res = await fetch('https://devsapihub.com/api-movies');
+      const json = await res.json();
+
+      const lista = Array.isArray(json)
+        ? json
+        : json.data || json.results || [];
+
+      setMovies(lista);
+    } catch (error) {
+      console.log('error');
+    }
+  };
 
   useEffect(() => {
-    fetch('https://fakeapi.net/api/v1/products')
-      .then(res => res.json())
-      .then(data => setProductos(data.slice(0, 10))); // Solo los primeros 10 para el simulador
+    consultarApi();
   }, []);
 
-  const calcularCuota = () => {
-    if (!seleccionado) return 0;
-    return (seleccionado.price / cuotas).toFixed(2);
+  const recomendar = () => {
+    if (movies.length === 0) return;
+
+    const random = Math.floor(Math.random() * movies.length);
+    setMovieRandom(movies[random]);
+  };
+
+  const getImage = (m: any) => {
+    return m.image_url || 'https://via.placeholder.com/150';
   };
 
   return (
     <div className="original-container">
-      <h2>Simulador de Crédito</h2>
-      <div className="card-simulador">
-        <label>Selecciona un producto:</label>
-        <select onChange={(e) => {
-          const p = productos.find(x => x.id === parseInt(e.target.value));
-          setSeleccionado(p || null);
-        }}>
-          <option value="">Elegir...</option>
-          {productos.map(p => (
-            <option key={p.id} value={p.id}>{p.title}</option>
-          ))}
-        </select>
 
-        {seleccionado && (
-          <div className="resultado">
-            <p className="precio-base">Precio Contado: <span>${seleccionado.price}</span></p>
-            
-            <label>Número de cuotas: {cuotas}</label>
-            <input 
-              type="range" 
-              min="1" 
-              max="24" 
-              value={cuotas} 
-              onChange={(e) => setCuotas(parseInt(e.target.value))} 
-            />
+      <h2>Recomendación de película</h2>
 
-            <div className="pago-mensual">
-              <h3>Pago Mensual</h3>
-              <p className="monto">${calcularCuota()}</p>
-            </div>
-          </div>
-        )}
-      </div>
+      <button onClick={recomendar}>
+        Generar película aleatoria
+      </button>
+
+      {movieRandom && (
+        <div className="card-original">
+
+          <img src={getImage(movieRandom)} alt={movieRandom.title} />
+
+          <h3>{movieRandom.title}</h3>
+          <p>{movieRandom.genre}</p>
+          <p>{movieRandom.year}</p>
+          <p>{movieRandom.stars} estrellas</p>
+
+        </div>
+      )}
+
     </div>
   );
 };

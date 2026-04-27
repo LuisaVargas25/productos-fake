@@ -1,62 +1,59 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './style.css';
 
-interface Producto {
-  id: number;
-  title: string;
-  price: number;
-  image: string;
-}
-
 const Favoritos = () => {
-  const [favs, setFavs] = useState<Producto[]>([]);
+  const [favs, setFavs] = useState<any[]>([]);
 
-  const cargarFavoritos = async () => {
-    const guardados = JSON.parse(localStorage.getItem('favoritos') || '[]');
-    
-    if (guardados.length > 0) {
-      try {
-        const res = await fetch('https://fakeapi.net/api/v1/products');
-        const data: Producto[] = await res.json();
-        // Filtrar solo los que están en localStorage
-        const filtrados = data.filter(p => guardados.includes(p.id));
-        setFavs(filtrados);
-      } catch (error) {
-        console.error(error);
-      }
+  const cargarFavoritos = () => {
+    const data = localStorage.getItem('favs');
+    if (data) {
+      setFavs(JSON.parse(data));
+    } else {
+      setFavs([]);
     }
+  };
+
+  const eliminarFavorito = (id: number) => {
+    const nuevos = favs.filter((m: any) => m.id !== id);
+    setFavs(nuevos);
+    localStorage.setItem('favs', JSON.stringify(nuevos));
   };
 
   useEffect(() => {
     cargarFavoritos();
   }, []);
 
-  const eliminarFavorito = (id: number) => {
-    const guardados = JSON.parse(localStorage.getItem('favoritos') || '[]');
-    const nuevos = guardados.filter((favId: number) => favId !== id);
-    localStorage.setItem('favoritos', JSON.stringify(nuevos));
-    setFavs(favs.filter(p => p.id !== id));
+  const getImage = (m: any) => {
+    return m.image_url || 'https://via.placeholder.com/150';
   };
 
   return (
     <div className="fav-container">
-      <h2>Mis Favoritos</h2>
-      {favs.length === 0 ? (
-        <p className="vacio">No tienes productos guardados.</p>
-      ) : (
-        <div className="fav-lista">
-          {favs.map(item => (
-            <div key={item.id} className="fav-card">
-              <img src={item.image} alt={item.title} />
-              <div className="fav-info">
-                <h4>{item.title}</h4>
-                <p>${item.price}</p>
-                <button onClick={() => eliminarFavorito(item.id)}>Quitar</button>
-              </div>
+      <h2>Favoritos</h2>
+
+      <div className="fav-lista">
+        {favs.length > 0 ? (
+          favs.map((m: any) => (
+            <div key={m.id} className="fav-card">
+
+              <Link to={`/detalle/${m.id}`}>
+                <img src={getImage(m)} alt={m.title} />
+              </Link>
+
+              <h3>{m.title}</h3>
+              <p>{m.genre}</p>
+
+              <button onClick={() => eliminarFavorito(m.id)}>
+                Eliminar
+              </button>
+
             </div>
-          ))}
-        </div>
-      )}
+          ))
+        ) : (
+          <p>No hay favoritos</p>
+        )}
+      </div>
     </div>
   );
 };
