@@ -1,0 +1,58 @@
+.info-main {
+  padding: 20px;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.header-card h2 {
+  margin: 0 0 10px 0;
+  color: #1a73e8;
+}
+
+.tech-stack {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.tech-stack span {
+  background: #e8f0fe;
+  color: #1967d2;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.san-agustin {
+  border-left: 5px solid #f4b400;
+}
+
+.agustin-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.agustin-text h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.agustin-text p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+}

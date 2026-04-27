@@ -1,0 +1,66 @@
+.fav-container {
+  padding: 20px;
+  background-color: #fff;
+  min-height: 100vh;
+}
+
+.fav-container h2 {
+  color: #333;
+  border-bottom: 2px solid #ff4757;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.vacio {
+  text-align: center;
+  color: #888;
+  margin-top: 50px;
+}
+
+.fav-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.fav-card {
+  display: flex;
+  align-items: center;
+  background: #f1f2f6;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.fav-card img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.fav-info {
+  margin-left: 15px;
+  flex: 1;
+}
+
+.fav-info h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.fav-info p {
+  margin: 5px 0;
+  color: #2ed573;
+  font-weight: bold;
+}
+
+.fav-info button {
+  background-color: #ff4757;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
