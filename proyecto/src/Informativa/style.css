@@ -1,8 +1,8 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: #0b0b0f;
-  color: white;
+  background: #0a0d14;
+  color: #eaeaea;
 }
 
 /* CONTENEDOR */
@@ -17,46 +17,52 @@ body {
 /* CARD */
 .card {
   padding-top: 50px;
-  border: 1px solid #222;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transform-style: preserve-3d;
+
   background: linear-gradient(
       135deg,
       transparent 18.75%,
-      #1a1a1a 0 31.25%,
+      #1a2233 0 31.25%,
       transparent 0
     ),
     repeating-linear-gradient(
       45deg,
-      #1a1a1a -6.25% 6.25%,
-      #0f0f0f 0 18.75%
+      #1a2233 -6.25% 6.25%,
+      #111827 0 18.75%
     );
+
   background-size: 60px 60px;
-  background-color: #111;
+  background-color: #0f172a;
+
   width: 340px;
-  box-shadow: rgba(0, 0, 0, 0.6) 0px 30px 30px -10px;
+  box-shadow: 0px 30px 40px -15px rgba(0, 0, 0, 0.7);
   transition: all 0.5s ease-in-out;
   position: relative;
+
+  border-radius: 16px;
 }
 
 /* HOVER 3D */
 .card:hover {
   background-position: -100px 100px, -100px 100px;
-  transform: rotate3d(0.5, 1, 0, 25deg);
+  transform: rotate3d(0.5, 1, 0, 20deg);
 }
 
 /* CONTENIDO */
 .content-box {
-  background: #f6ffa3;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
   padding: 60px 25px 25px 25px;
   transform-style: preserve-3d;
   transition: all 0.5s ease-in-out;
-  border-top: 1px solid #222;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px 16px 0 0;
 }
 
 /* TITULO */
 .card-title {
   display: inline-block;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 20px;
   font-weight: 800;
   transform: translate3d(0px, 0px, 50px);
@@ -68,7 +74,7 @@ body {
   margin-top: 10px;
   font-size: 13px;
   font-weight: 500;
-  color: #b5b5b5;
+  color: #334155;
   transform: translate3d(0px, 0px, 30px);
   line-height: 1.5;
 }
@@ -80,23 +86,26 @@ body {
   font-weight: 700;
   font-size: 10px;
   text-transform: uppercase;
+
   color: #ffffff;
-  background: #222;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+
   padding: 8px 12px;
-  border: 1px solid #333;
-  transition: all 0.4s ease-in-out;
+  border: none;
+  border-radius: 8px;
+
+  transition: all 0.3s ease-in-out;
   transform: translate3d(0px, 0px, 20px);
+  cursor: pointer;
 }
 
 /* HOVER BOTÓN */
 .see-more:hover {
-  background: #fcf017;
-  border-color: #ffff1a;
-  transform: translate3d(0px, 0px, 60px);
+  background: linear-gradient(135deg, #facc15, #f97316);
+  transform: translate3d(0px, 0px, 60px) scale(1.05);
 }
 
 /* EFECTO SUAVE AL CARD */
 .card:hover .card-title {
-  color: #ffffff;
   letter-spacing: 1.5px;
 }
